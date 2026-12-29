@@ -1,0 +1,34 @@
+[project]
+name = "sutra"
+version = "1.0"
+description = "SUTRA: Sound Upstream Trajectories Reinforce Accuracy"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Soumadeep Saha" }, ]
+requires-python = "==3.13.7"
+
+dependencies = [
+    "torch==2.11.*",
+    "torchaudio",
+    "torchvision",
+    "trl==1.9.2",
+    "transformers>=5.13,<5.14",
+    "datasets>=4.7.0",
+    "peft>=0.18.1",
+    "accelerate>=1.13.0",
+    "math-verify>=0.9.0",
+    "toml>=0.10.2",
+    "hf>=1.1.0",
+    "vllm>=0.25.*",
+    "flash-attention>=1.0.0",
+]
+
+[[tool.uv.index]]
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu130" }
+torchvision = { index = "pytorch-cu130" }
+torchaudio = { index = "pytorch-cu130" }

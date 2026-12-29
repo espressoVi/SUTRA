@@ -1,0 +1,67 @@
+name = "SUTRA"
+
+[LLM]
+[LLM.qwen3_8B]
+hf_base           = "Qwen/Qwen3-8B-base"
+base_model        = "models/qwen3_8B_distil"
+save_dir          = "models/qwen3_8B_rlvr"
+[LLM.qwen3_8B.variants]
+distil            = "models/qwen3_8B_distil"
+base              = "models/qwen3_8B_rlvr"
+close             = "models/qwen3_8B_rlvr_close"
+far               = "models/qwen3_8B_rlvr_far"
+prefix            = "models/qwen3_8B_rlvr_prefix"
+suffix            = "models/qwen3_8B_rlvr_suffix"
+
+[evals]
+hf_name = "math-ai/*"
+[evals.datasets.aime25]
+path = "data/aime25"
+[evals.datasets.aime26]
+path = "data/aime26"
+[evals.datasets.aime2526]
+include = ["aime25", "aime26"]
+[evals.datasets.math500]
+path    = "data/math500"
+min_abs = 0.05
+max_abs = 27352
+[evals.process_bench]
+input_path = "data/ProcessBench"
+output_path = "data/process_bench.jsonl"
+
+[judges]
+qwen38_27B = "models/qwen38_27B"
+gemma4_26B = "models/gemma4_26B"
+
+[train]
+lr                = 1e-6
+group_size        = 8
+accumulate        = 3
+per_device_batch  = 4
+epochs            = 2.1186
+max_len           = 4096
+
+[datasets]
+hf_name           = "open-r1/DAPO-Math-17k-Processed"
+dataset           = "data/rlvr"
+
+[hf.models]
+base              = "Qwen/Qwen3-8B-base"
+distil            = "espressovi/SUTRA-qwen3-8b-distil"
+rlvr_exact        = "espressovi/SUTRA-qwen3-8b-rlvr"
+rlvr_close        = "espressovi/SUTRA-qwen3-8b-rlvr-close"
+rlvr_far          = "espressovi/SUTRA-qwen3-8b-rlvr-far"
+rlvr_prefix       = "espressovi/SUTRA-qwen3-8b-rlvr-prefix"
+rlvr_suffix       = "espressovi/SUTRA-qwen3-8b-rlvr-suffix"
+
+[hf.judges]
+gemma4_26B        = "google/gemma-4-26B-A4B-it"
+qwen38_27B        = "Qwen/Qwen3.8-27B"
+
+[hf.datasets]
+aime25            = "math-ai/aime25"
+aime26            = "math-ai/aime26"
+math500           = "math-ai/math500"
+process_bench     = "Qwen/ProcessBench"
+rlvr              = "espressovi/BODHI-rlvr"
+distil            = "espressovi/BODHI-distillation"
